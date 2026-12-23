@@ -1,0 +1,236 @@
+# Copyright (C) 2026 Guilamu
+# This file is distributed under the AGPL-3.0.
+msgid ""
+msgstr ""
+"Project-Id-Version: Snudi Carte 1.0.3\n"
+"Report-Msgid-Bugs-To: https://github.com/guilamu/snudi-carte/issues\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-23T00:00:00+00:00\n"
+"X-Domain: snudi-carte\n"
+
+#: snudi-carte.php:88
+msgid "Plus d’informations sur Snudi Carte"
+msgstr ""
+
+#: snudi-carte.php:90
+msgid "Afficher les détails"
+msgstr ""
+
+#: snudi-carte.php:96
+msgid "🐛 Signaler un bug"
+msgstr ""
+
+#: snudi-carte.php:100
+msgid "🐛 Signaler un bug (installer Bug Reporter)"
+msgstr ""
+
+#: assets/bloc.js:10
+msgid "Carte et liste des sites des SNUDI-FO départementaux, tenues à jour d’après OGAC."
+msgstr ""
+
+#: assets/bloc.js:27
+msgid "Affichage"
+msgstr ""
+
+#: assets/bloc.js:29
+msgid "Contenu"
+msgstr ""
+
+#: assets/bloc.js:32
+#: includes/class-snudi-carte-reglages.php:111
+msgid "Carte et liste"
+msgstr ""
+
+#: assets/bloc.js:33
+#: includes/class-snudi-carte-reglages.php:112
+msgid "Carte seule"
+msgstr ""
+
+#: assets/bloc.js:34
+#: includes/class-snudi-carte-reglages.php:113
+msgid "Liste seule"
+msgstr ""
+
+#: assets/bloc.js:41
+msgid "Couleur"
+msgstr ""
+
+#: assets/bloc.js:42
+#, php-format
+msgid "Code hexadécimal. Vide : rouge FO, %s"
+msgstr ""
+
+#: includes/class-github-updater.php:707
+msgid "Pas encore installée"
+msgstr ""
+
+#: includes/class-github-updater.php:775
+msgid "Installée"
+msgstr ""
+
+#: includes/class-github-updater.php:1113
+msgid "Impossible de renommer le dossier de mise à jour. Réessayez ou faites la mise à jour à la main."
+msgstr ""
+
+#: includes/class-snudi-carte-affichage.php:88
+msgid "La carte des SNUDI-FO n’a pas encore reçu ses données (message visible des administrateurs seulement)."
+msgstr ""
+
+#: includes/class-snudi-carte-affichage.php:90
+msgid "Voir les réglages"
+msgstr ""
+
+#: includes/class-snudi-carte-affichage.php:205
+msgid "Carte des SNUDI-FO par département"
+msgstr ""
+
+#: includes/class-snudi-carte-affichage.php:220
+msgid "Site du syndicat départemental"
+msgstr ""
+
+#. translators: %s: nom du syndicat national.
+#: includes/class-snudi-carte-affichage.php:124
+#, php-format
+msgid "Site du %s"
+msgstr ""
+
+#: includes/class-snudi-carte-affichage.php:221
+msgid "Ce site"
+msgstr ""
+
+#: includes/class-snudi-carte-affichage.php:222
+msgid "Sans site : contact dans la liste"
+msgstr ""
+
+#: includes/class-snudi-carte-affichage.php:222
+msgid "Sans site : lien vers un contact"
+msgstr ""
+
+#: includes/class-snudi-carte-affichage.php:287
+msgid "(ce site)"
+msgstr ""
+
+#: includes/class-snudi-carte-affichage.php:301
+msgid "Département, nom ou numéro"
+msgstr ""
+
+#: includes/class-snudi-carte-affichage.php:303
+msgid "Aucun département ne correspond."
+msgstr ""
+
+#: includes/class-snudi-carte-donnees.php:165
+msgid "OGAC a envoyé une liste vide : la liste précédente est gardée."
+msgstr ""
+
+#: includes/class-snudi-carte-donnees.php:213
+msgid "Réponse d’OGAC incomprise."
+msgstr ""
+
+#: includes/class-snudi-carte-donnees.php:230
+#, php-format
+msgid "OGAC injoignable : %s"
+msgstr ""
+
+#: includes/class-snudi-carte-donnees.php:239
+msgid "réponse inattendue"
+msgstr ""
+
+#: includes/class-snudi-carte-donnees.php:241
+#, php-format
+msgid "OGAC (%1$d) : %2$s"
+msgstr ""
+
+#: includes/class-snudi-carte-reglages.php:27
+msgid "Réglages"
+msgstr ""
+
+#: includes/class-snudi-carte-reglages.php:34
+msgid "Accès refusé."
+msgstr ""
+
+#: includes/class-snudi-carte-reglages.php:57
+msgid "j F Y à H \\h i"
+msgstr ""
+
+#: includes/class-snudi-carte-reglages.php:72
+msgid "Liste mise à jour."
+msgstr ""
+
+#: includes/class-snudi-carte-reglages.php:74
+msgid "Clé mal formée : elle compte 64 caractères, chiffres et lettres de a à f."
+msgstr ""
+
+#: includes/class-snudi-carte-reglages.php:78
+msgid "Dernière mise à jour en échec."
+msgstr ""
+
+#: includes/class-snudi-carte-reglages.php:80
+msgid "La liste précédente reste affichée."
+msgstr ""
+
+#: includes/class-snudi-carte-reglages.php:86
+msgid "Liste reçue d’OGAC"
+msgstr ""
+
+#: includes/class-snudi-carte-reglages.php:87
+msgid "Pas encore reçue"
+msgstr ""
+
+#: includes/class-snudi-carte-reglages.php:91
+msgid "Départements avec un site"
+msgstr ""
+
+#: includes/class-snudi-carte-reglages.php:96
+msgid "Prochaine mise à jour"
+msgstr ""
+
+#: includes/class-snudi-carte-reglages.php:97
+msgid "Non planifiée : utiliser le bouton ci-dessous"
+msgstr ""
+
+#: includes/class-snudi-carte-reglages.php:104
+msgid "Mettre à jour maintenant"
+msgstr ""
+
+#: includes/class-snudi-carte-reglages.php:107
+msgid "Afficher la carte"
+msgstr ""
+
+#: includes/class-snudi-carte-reglages.php:108
+msgid "Bloc « Snudi Carte » dans l’éditeur, ou un de ces codes courts dans n’importe quelle page :"
+msgstr ""
+
+#: includes/class-snudi-carte-reglages.php:114
+msgid "Autre couleur que le rouge FO"
+msgstr ""
+
+#: includes/class-snudi-carte-reglages.php:117
+msgid "Un site manque ou a changé d’adresse ? La correction se fait dans OGAC, menu Syndicats, champ « Website » de la fiche du département."
+msgstr ""
+
+#: includes/class-snudi-carte-reglages.php:119
+msgid "Clé manuelle"
+msgstr ""
+
+#: includes/class-snudi-carte-reglages.php:123
+#, php-format
+msgid "À remplir seulement si OGAC n’arrive pas à joindre ce site. La clé est fournie par le support OGAC et ne vaut que pour %s."
+msgstr ""
+
+#: includes/class-snudi-carte-reglages.php:130
+msgid "Clé"
+msgstr ""
+
+#: includes/class-snudi-carte-reglages.php:131
+msgid "Clé manuelle en place"
+msgstr ""
+
+#: includes/class-snudi-carte-reglages.php:132
+msgid "Enregistrer la clé"
+msgstr ""
+
+#: includes/class-snudi-carte-reglages.php:134
+msgid "Enregistrer un champ vide pour revenir à la clé automatique."
+msgstr ""
