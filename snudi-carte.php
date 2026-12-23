@@ -3,7 +3,7 @@
  * Plugin Name: Snudi Carte
  * Plugin URI: https://github.com/guilamu/snudi-carte
  * Description: Carte et liste des sites des SNUDI-FO départementaux, toujours à jour grâce aux fiches des syndicats dans OGAC. Bloc « Snudi Carte » ou code court [snudi_carte].
- * Version: 1.0.3
+ * Version: 1.0.4
  * Author: Guilamu
  * Author URI: https://github.com/guilamu
  * Text Domain: snudi-carte
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SNUDI_CARTE_VERSION', '1.0.3' );
+define( 'SNUDI_CARTE_VERSION', '1.0.4' );
 define( 'SNUDI_CARTE_FICHIER', __FILE__ );
 define( 'SNUDI_CARTE_BASENAME', plugin_basename( __FILE__ ) );
 define( 'SNUDI_CARTE_DOSSIER', plugin_dir_path( __FILE__ ) );

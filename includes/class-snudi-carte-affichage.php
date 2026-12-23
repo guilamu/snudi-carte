@@ -5,7 +5,7 @@
  *   [snudi_carte]                    carte et liste
  *   [snudi_carte vue="carte"]        carte seule
  *   [snudi_carte vue="liste"]        liste seule
- *   [snudi_carte couleur="#a30d1d"]  autre couleur pour les départements
+ *   [snudi_carte couleur="#a30d1d"]  autre couleur pour le département survolé et les liens
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -215,30 +215,18 @@ final class Snudi_Carte_Affichage {
 		// La liste donne déjà tous les liens : la carte ne les répète pas pour les lecteurs d'écran.
 		$acces = $ancre ? 'aria-hidden="true"' : 'role="group" aria-label="' . esc_attr__( 'Carte des SNUDI-FO par département', 'snudi-carte' ) . '"';
 
-		$ici  = (bool) array_filter( wp_list_pluck( $deps, 'ici' ) );
-		$sans = false;
-		foreach ( $deps as $d ) {
-			$sans = $sans || ! $d['site'];
-		}
-
 		return sprintf(
-			'<div class="snudi-carte__plan"><svg viewBox="-2 -2 %d %d" fill="#d9d9d6" stroke="#fff" %s focusable="false">%s</svg><div class="snudi-carte__bulle" hidden></div></div>',
+			'<div class="snudi-carte__plan"><svg viewBox="-2 -2 %d %d" fill="#e3e3e0" stroke="#fff" %s focusable="false">%s</svg><div class="snudi-carte__bulle" hidden></div></div>',
 			$l + 4,
 			$h + 4,
 			$acces,
 			$svg
-		) . '<ul class="snudi-carte__legende">'
-			. '<li><i class="snudi-carte__pastille"></i>' . esc_html__( 'Site du syndicat départemental', 'snudi-carte' ) . '</li>'
-			. ( $ici ? '<li><i class="snudi-carte__pastille snudi-carte__pastille--ici"></i>' . esc_html__( 'Ce site', 'snudi-carte' ) . '</li>' : '' )
-			. ( $sans ? '<li><i class="snudi-carte__pastille snudi-carte__pastille--sans"></i>' . ( $ancre ? esc_html__( 'Sans site : contact dans la liste', 'snudi-carte' ) : esc_html__( 'Sans site : lien vers un contact', 'snudi-carte' ) ) . '</li>' : '' )
-			. '</ul>';
+		);
 	}
 
 	private static function departement_svg( $code, $dep, $forme, $centre, $ancre, $agrandi = false ) {
-		$classes = 'snudi-carte__dep'
-			. ( $dep['site'] ? '' : ' snudi-carte__dep--sans' )
-			. ( $dep['ici'] ? ' snudi-carte__dep--ici' : '' )
-			. ( $agrandi ? ' snudi-carte__dep--agrandi' : '' );
+		// Même aspect pour tous, avec ou sans site.
+		$classes = 'snudi-carte__dep' . ( $agrandi ? ' snudi-carte__dep--agrandi' : '' );
 		$libelle = 'Snudi FO ' . $dep['nom'] . ' (' . $code . ')';
 
 		if ( $centre ) {
@@ -249,19 +237,20 @@ final class Snudi_Carte_Affichage {
 		$dehors = ! $dep['ici'];
 
 		if ( ! $href ) {
-			$c        = $dep['contact'];
-			$mail     = isset( $c['mail'] ) ? $c['mail'] : '';
-			$tel      = ! empty( $c['tel'] ) ? $c['tel'] : ( isset( $c['mobile'] ) ? $c['mobile'] : '' );
-			$libelle .= ' : ' . ( $dep['national'] ? $c['nom'] . ( $tel ? ', ' . self::telephone( $tel ) : '' ) : ( $mail ? antispambot( $mail ) : self::telephone( $tel ) ) );
-
-			// Vers la ligne de la liste ; à défaut, directement vers le contact.
+			$c      = $dep['contact'];
+			$mail   = isset( $c['mail'] ) ? $c['mail'] : '';
+			$tel    = ! empty( $c['tel'] ) ? $c['tel'] : ( isset( $c['mobile'] ) ? $c['mobile'] : '' );
 			$dehors = ! $ancre && $dep['national'];
+
+			// Vers ses coordonnées dans la liste ; carte seule, directement vers le contact, nommé dans la bulle.
 			if ( $ancre ) {
 				$href = '#' . $ancre . $code;
 			} elseif ( $dep['national'] ) {
-				$href = $c['site'];
+				$href     = $c['site'];
+				$libelle .= ' : ' . $c['nom'] . ( $tel ? ', ' . self::telephone( $tel ) : '' );
 			} else {
-				$href = $mail ? 'mailto:' . antispambot( $mail ) : 'tel:' . preg_replace( '~[^0-9+]~', '', $tel );
+				$href     = $mail ? 'mailto:' . antispambot( $mail ) : 'tel:' . preg_replace( '~[^0-9+]~', '', $tel );
+				$libelle .= ' : ' . ( $mail ? antispambot( $mail ) : self::telephone( $tel ) );
 			}
 		}
 
@@ -302,13 +291,14 @@ final class Snudi_Carte_Affichage {
 				'<li id="%s" data-dep="%s" data-cherche="%s">%s%s</li>',
 				esc_attr( $ancre . $code ),
 				esc_attr( $code ),
-				esc_attr( strtolower( remove_accents( $code . ' ' . $d['nom'] ) ) ),
+				esc_attr( $code . ' ' . $d['nom'] ),
 				$nom,
 				$details
 			);
 		}
 
-		return '<div class="snudi-carte__recherche" hidden><label>' . esc_html__( 'Département, nom ou numéro', 'snudi-carte' ) . ' <input type="search" autocomplete="off"></label></div>'
+		return '<div class="snudi-carte__recherche" hidden><label>' . esc_html__( 'Département, nom ou numéro', 'snudi-carte' ) . ' <input type="search" autocomplete="off"></label>'
+			. '<button type="button" class="snudi-carte__tous" hidden>' . esc_html__( 'Tous les départements', 'snudi-carte' ) . '</button></div>'
 			. '<ul class="snudi-carte__liste">' . $lignes . '</ul>'
 			. '<p class="snudi-carte__aucun" role="status" hidden>' . esc_html__( 'Aucun département ne correspond.', 'snudi-carte' ) . '</p>';
 	}

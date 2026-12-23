@@ -1,4 +1,4 @@
-/* Snudi Carte : nom du département au survol, lien carte-liste, recherche.
+/* Snudi Carte : nom du département au survol, recherche, liste réduite au département choisi sur la carte.
    Sans JavaScript, la carte et la liste restent utilisables. */
 ( function () {
 	'use strict';
@@ -16,6 +16,7 @@
 		var plan = bloc.querySelector( '.snudi-carte__plan' );
 		var bulle = bloc.querySelector( '.snudi-carte__bulle' );
 		var vises = [];
+		var immobile = null; // position de la souris quand la page défile toute seule
 
 		function vise( dep, forme ) {
 			vises.forEach( function ( e ) {
@@ -47,11 +48,21 @@
 		}
 
 		function suit( evenement ) {
+			// La page a défilé sous la souris : le département arrivé dessous n'est pas visé.
+			if ( immobile && evenement.clientX === immobile.x && evenement.clientY === immobile.y ) {
+				return;
+			}
+			immobile = null;
 			var e = evenement.target.closest ? evenement.target.closest( '[data-dep]' ) : null;
 			vise( e && e.dataset.dep, e && e.closest( 'svg' ) ? e : null );
 		}
 
 		bloc.addEventListener( 'pointerover', suit );
+		bloc.addEventListener( 'pointermove', function ( evenement ) {
+			if ( immobile ) {
+				suit( evenement );
+			}
+		} );
 		bloc.addEventListener( 'pointerleave', function () {
 			vise( null );
 		} );
@@ -65,7 +76,8 @@
 			var lignes = Array.prototype.slice.call( bloc.querySelectorAll( '.snudi-carte__liste li' ) );
 			var aucun = bloc.querySelector( '.snudi-carte__aucun' );
 			var champ = recherche.querySelector( 'input' );
-			var filtre = function () {
+			var tous = recherche.querySelector( '.snudi-carte__tous' );
+			var filtre = function ( choisi ) {
 				var mots = sansAccents( champ.value ).split( /[\s-]+/ ).filter( Boolean );
 				var trouves = 0;
 				lignes.forEach( function ( li ) {
@@ -79,23 +91,43 @@
 					trouves += ok ? 1 : 0;
 				} );
 				aucun.hidden = trouves > 0;
+				tous.hidden = ! mots.length;
+				bloc.querySelectorAll( '.snudi-carte__dep' ).forEach( function ( e ) {
+					e.classList.toggle( 'est-choisi', e.dataset.dep === choisi );
+				} );
 			};
 			recherche.hidden = false;
-			champ.addEventListener( 'input', filtre );
+			champ.addEventListener( 'input', function () {
+				filtre();
+			} );
+			tous.addEventListener( 'click', function () {
+				var liste = bloc.querySelector( '.snudi-carte__liste' );
+				champ.value = '';
+				filtre();
+				// Le bouton disparaît : le clavier reprend au début de la liste.
+				liste.tabIndex = -1;
+				liste.focus( { preventScroll: true } );
+			} );
 
-			// Département choisi sur la carte : sa ligne ne doit pas être masquée par la recherche.
+			// Département sans site : la liste se réduit à lui et montre ses coordonnées.
 			// Intercepté avant les scripts de défilement des thèmes, qui ne connaissent pas les liens SVG.
 			if ( plan ) {
 				plan.addEventListener( 'click', function ( evenement ) {
 					var a = evenement.target.closest( 'a[href^="#"]' );
-					if ( ! a ) {
+					var li = a && document.getElementById( a.getAttribute( 'href' ).slice( 1 ) );
+					if ( ! li ) {
 						return;
 					}
+					evenement.preventDefault();
 					evenement.stopPropagation();
-					if ( champ.value ) {
-						champ.value = '';
-						filtre();
-					}
+					champ.value = li.dataset.cherche;
+					filtre( a.dataset.dep );
+					vise( null );
+					immobile = { x: evenement.clientX, y: evenement.clientY };
+					li.scrollIntoView( {
+						block: 'nearest',
+						behavior: window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches ? 'auto' : 'smooth',
+					} );
 				}, true );
 			}
 		}

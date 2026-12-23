@@ -2,8 +2,7 @@
 
 .snudi-carte {
 	--snudi-carte-couleur: #ce000c;
-	--snudi-carte-ici: #1d1d1b;
-	--snudi-carte-sans: #d9d9d6;
+	--snudi-carte-clair: #e3e3e0;
 	container-type: inline-size;
 	margin-block: 1.5em;
 }
@@ -24,47 +23,17 @@
 }
 
 .snudi-carte .snudi-carte__dep {
-	fill: var(--snudi-carte-couleur);
+	fill: var(--snudi-carte-clair);
 	stroke: #fff;
 	stroke-width: 1.6;
 	stroke-linejoin: round;
 	outline: none;
-}
-
-.snudi-carte .snudi-carte__dep--sans {
-	fill: var(--snudi-carte-sans);
-}
-
-.snudi-carte a.snudi-carte__dep--sans:hover,
-.snudi-carte a.snudi-carte__dep--sans:focus-visible,
-.snudi-carte a.snudi-carte__dep--sans.est-vise {
-	fill: color-mix(in srgb, var(--snudi-carte-sans) 80%, #000);
-}
-
-.snudi-carte .snudi-carte__dep--ici {
-	fill: var(--snudi-carte-ici);
-}
-
-.snudi-carte a.snudi-carte__dep,
-.snudi-carte a.snudi-carte__dep:hover,
-.snudi-carte a.snudi-carte__dep:focus {
 	cursor: pointer;
 	text-decoration: none;
 }
 
-.snudi-carte a.snudi-carte__dep:not(.snudi-carte__dep--sans):hover,
-.snudi-carte a.snudi-carte__dep:not(.snudi-carte__dep--sans):focus-visible,
-.snudi-carte a.snudi-carte__dep:not(.snudi-carte__dep--sans).est-vise {
-	fill: color-mix(in srgb, var(--snudi-carte-couleur) 62%, #000);
-}
-
-.snudi-carte a.snudi-carte__dep:focus-visible {
-	stroke: var(--snudi-carte-ici);
-	stroke-width: 4;
-}
-
 .snudi-carte .snudi-carte__dep text {
-	fill: #fff;
+	fill: #3c3c3a;
 	stroke: none;
 	font-family: inherit;
 	font-size: 17px;
@@ -74,8 +43,24 @@
 	pointer-events: none;
 }
 
-.snudi-carte .snudi-carte__dep--sans text {
-	fill: #3c3c3a;
+/* Sous la souris (« est-vise » dès que le script est là), au clavier, ou choisi pour la liste. */
+.snudi-carte:not([data-pret]) .snudi-carte__dep:hover,
+.snudi-carte .snudi-carte__dep:focus-visible,
+.snudi-carte .snudi-carte__dep.est-vise,
+.snudi-carte .snudi-carte__dep.est-choisi {
+	fill: var(--snudi-carte-couleur);
+}
+
+.snudi-carte:not([data-pret]) .snudi-carte__dep:hover text,
+.snudi-carte .snudi-carte__dep:focus-visible text,
+.snudi-carte .snudi-carte__dep.est-vise text,
+.snudi-carte .snudi-carte__dep.est-choisi text {
+	fill: #fff;
+}
+
+.snudi-carte .snudi-carte__dep:focus-visible {
+	stroke: #1d1d1b;
+	stroke-width: 4;
 }
 
 .snudi-carte .snudi-carte__dep--agrandi text {
@@ -100,37 +85,14 @@
 	display: none;
 }
 
-/* Légende */
-
-.snudi-carte ul.snudi-carte__legende {
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: center;
-	gap: .3em 1.5em;
-	margin: 1em 0 2em;
-	padding: 0;
-	list-style: none;
-	font-size: .9em;
-}
-
-.snudi-carte .snudi-carte__legende li {
-	display: flex;
-	align-items: center;
-	gap: .5em;
-	margin: 0;
-	padding: 0;
-}
-
-.snudi-carte .snudi-carte__legende li::before {
-	content: none;
-}
+/* Lien vers le site national */
 
 .snudi-carte .snudi-carte__national {
 	margin: 0 0 1.5em;
 }
 
-.snudi-carte .snudi-carte__legende + .snudi-carte__national {
-	margin: -1em 0 2em;
+.snudi-carte .snudi-carte__plan + .snudi-carte__national {
+	margin: 1.2em 0 2em;
 	text-align: center;
 }
 
@@ -147,25 +109,13 @@
 	text-decoration-thickness: 2px;
 }
 
-.snudi-carte__pastille {
-	flex: none;
-	width: .9em;
-	height: .9em;
-	border-radius: 2px;
-	background: var(--snudi-carte-couleur);
-}
-
-.snudi-carte__pastille--ici {
-	background: var(--snudi-carte-ici);
-}
-
-.snudi-carte__pastille--sans {
-	background: var(--snudi-carte-sans);
-}
-
 /* Liste */
 
 .snudi-carte__recherche {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: .4em 1.2em;
 	margin-bottom: 1em;
 }
 
@@ -198,6 +148,7 @@
 	list-style: none;
 	columns: 4 13em;
 	column-gap: 2em;
+	outline: none;
 }
 
 .snudi-carte .snudi-carte__liste li {
@@ -205,17 +156,17 @@
 	margin: 0;
 	padding: .3em 0 .3em 2.38em; /* place du numéro */
 	line-height: 1.35;
+	scroll-margin-block: 8rem 3rem;
 }
 
 .snudi-carte .snudi-carte__liste li::before {
 	content: none;
 }
 
-/* Département choisi sur la carte. */
+/* Département choisi sur la carte, sans JavaScript. */
 .snudi-carte .snudi-carte__liste li:target {
-	scroll-margin-top: 8rem;
-	background: color-mix(in srgb, var(--snudi-carte-sans) 55%, transparent);
-	box-shadow: 0 0 0 .4em color-mix(in srgb, var(--snudi-carte-sans) 55%, transparent);
+	background: color-mix(in srgb, var(--snudi-carte-clair) 55%, transparent);
+	box-shadow: 0 0 0 .4em color-mix(in srgb, var(--snudi-carte-clair) 55%, transparent);
 }
 
 .snudi-carte .snudi-carte__liste li[hidden] {
@@ -257,6 +208,36 @@
 	display: block;
 	font-size: .875em;
 	overflow-wrap: anywhere;
+}
+
+/* Retour à la liste entière */
+
+.snudi-carte button.snudi-carte__tous {
+	min-height: 0;
+	margin: 0;
+	padding: .5em 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+	color: inherit;
+	font: inherit;
+	letter-spacing: inherit;
+	text-transform: none;
+	text-decoration: underline;
+	text-decoration-color: var(--snudi-carte-couleur);
+	text-decoration-thickness: 1px;
+	text-underline-offset: .2em;
+	cursor: pointer;
+}
+
+.snudi-carte button.snudi-carte__tous:hover,
+.snudi-carte button.snudi-carte__tous:focus-visible {
+	text-decoration-thickness: 2px;
+}
+
+.snudi-carte button.snudi-carte__tous[hidden] {
+	display: none;
 }
 
 /* Petits écrans : les numéros de la carte seraient illisibles, la liste les donne. */

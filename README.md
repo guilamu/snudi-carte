@@ -8,14 +8,16 @@ Carte, sites et coordonnées des SNUDI-FO départementaux, toujours à jour grâ
 
 ## Afficher la carte des départements
 
-- Cliquer sur un département pour ouvrir le site de son syndicat
+- Cliquer sur un département pour ouvrir le site de son syndicat ou, s'il n'en a pas, afficher ses coordonnées
 - Lire Paris et la petite couronne dans un encart agrandi, l'outre-mer dans des cases numérotées
-- Repérer le département du site, reconnu tout seul et marqué « Ce site »
+- Présenter tous les départements de la même façon, avec ou sans site ; seul celui qu'on survole prend la couleur
 - Afficher la carte et la liste, la carte seule ou la liste seule, avec le bloc **Snudi Carte** ou le code court `[snudi_carte]`
 
 ## Trouver un syndicat
 
 - Chercher un département par son nom ou son numéro, avec ou sans accents
+- Revenir à la liste entière d'un clic sur **Tous les départements**
+- Repérer dans la liste le syndicat du site, reconnu tout seul et marqué « (ce site) »
 - Lire l'adresse postale et l'adresse mail de chaque syndicat
 - Donner les coordonnées du SNUDI-FO national pour les départements sans coordonnées
 - Ouvrir le site du SNUDI-FO national par un lien placé sous la carte
@@ -62,7 +64,7 @@ Avec l'option `vue` du code court, ou le réglage **Contenu** du bloc :
 
 ### Peut-on changer la couleur ?
 
-Oui. La couleur par défaut est le rouge FO, `#ce000c`. Pour en choisir une autre :
+Oui, celle du département survolé, des numéros et des liens. La couleur par défaut est le rouge FO, `#ce000c`. Pour en choisir une autre :
 
 ```
 [snudi_carte couleur="#1f4e79"]
@@ -94,7 +96,7 @@ Non, sauf autorisation donnée côté OGAC. Le lien vers ce site figure quand m�
 ├── assets
 │   ├── bloc.js                           # Bloc de l'éditeur
 │   ├── carte.css                         # Styles de la carte et de la liste
-│   └── carte.js                          # Survol, lien carte-liste, recherche
+│   └── carte.js                          # Survol, recherche, choix sur la carte
 ├── data
 │   └── carte.php                         # Tracés des départements
 ├── includes
@@ -108,6 +110,11 @@ Non, sauf autorisation donnée côté OGAC. Le lien vers ce site figure quand m�
 ```
 
 ## Changelog
+
+### 1.0.4 - 2026-12-23
+- **Amélioré :** Tous les départements de la même couleur claire, avec ou sans site ; rouge au survol
+- **Amélioré :** Clic sur un département sans site : la liste n'affiche plus que lui, avec ses coordonnées
+- **Nouveau :** Bouton « Tous les départements » pour revenir à la liste entière
 
 ### 1.0.3 - 2026-12-23
 - **Amélioré :** Paris et petite couronne sans cadre, outre-mer à l'écart de la métropole
